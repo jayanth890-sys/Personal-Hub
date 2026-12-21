@@ -37,3 +37,13 @@ The dashboard currently contains static navigation and learning guidance. It doe
 - Use only systems you own or have explicit permission to assess.
 - Use synthetic or permitted datasets for experiments.
 - Keep sensitive identity, financial, medical and confidential records out of Git.
+
+
+## Interactive dashboard features
+- Workspace search filters the seven internal workspace cards in the browser.
+- Today's Focus task list supports adding, completing and removing up to 50 small tasks.
+- Task data is stored in browser localStorage only; it is not synchronized across devices or sent to GitHub.
+- The dashboard uses textContent for user-entered task text and does not execute task content as HTML.
+
+## Hosting and privacy boundary
+GitHub Pages serves a static site. It cannot safely read private repository content without a server-side component. Never put a GitHub personal access token or other secret in frontend JavaScript. A public Pages URL should be treated as public even if the source repository's visibility or the user's original preference differs. For genuinely private access, use an authenticated hosting/access layer or keep the dashboard local.
