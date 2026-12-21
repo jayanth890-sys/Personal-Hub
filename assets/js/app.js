@@ -1,11 +1,11 @@
 const workspaces = [
-  {name:"Projects",index:"01 / BUILD",description:"Plan ideas, milestones and portfolio projects.",url:"https://github.com/jayanth890-sys/Personal-Projects"},
-  {name:"Code Vault",index:"02 / CODE",description:"Keep reusable code, scripts and technical notes.",url:"https://github.com/jayanth890-sys/Personal-CodeVault"},
-  {name:"Novels",index:"03 / WRITE",description:"Develop story ideas, outlines and manuscripts.",url:"https://github.com/jayanth890-sys/Personal-Novels"},
-  {name:"Applications",index:"04 / CAREER",description:"Organize career preparation and applications.",url:"https://github.com/jayanth890-sys/Personal-Applications"},
-  {name:"AI Labs",index:"05 / EXPERIMENT",description:"Document responsible AI experiments and prototypes.",url:"https://github.com/jayanth890-sys/Personal-AI-Labs"},
-  {name:"Creations",index:"06 / CREATE",description:"Collect original designs, video plans and media work.",url:"https://github.com/jayanth890-sys/Personal-Creations"},
-  {name:"Documents",index:"07 / ORGANIZE",description:"Maintain non-sensitive references and learning notes.",url:"https://github.com/jayanth890-sys/Personal-Documents"}
+  {name:"Projects",index:"01 / BUILD",description:"Plan ideas, milestones and portfolio projects.",url:"projects/"},
+  {name:"Code Vault",index:"02 / CODE",description:"Keep reusable code, scripts and technical notes.",url:"codevault/"},
+  {name:"Novels",index:"03 / WRITE",description:"Develop story ideas, outlines and manuscripts.",url:"novels/"},
+  {name:"Applications",index:"04 / CAREER",description:"Organize career preparation and applications.",url:"applications/"},
+  {name:"AI Labs",index:"05 / EXPERIMENT",description:"Document responsible AI experiments and prototypes.",url:"ai-labs/"},
+  {name:"Creations",index:"06 / CREATE",description:"Collect original designs, video plans and media work.",url:"creations/"},
+  {name:"Documents",index:"07 / ORGANIZE",description:"Maintain non-sensitive references and learning notes.",url:"documents/"}
 ];
 
 const root = document.querySelector("#workspace");
