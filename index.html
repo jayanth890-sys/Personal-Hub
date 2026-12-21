@@ -3,17 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Private personal command center">
-  <title>Personal Hub</title>
+  <meta name="description" content="Private personal command center for projects, learning and creative work">
+  <meta name="theme-color" content="#090d16">
+  <title>Personal Hub — Command Center</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="#">PERSONAL<span>HUB</span></a><span class="status">PRIVATE WORKSPACE</span></header>
-  <main>
-    <section class="hero"><p class="eyebrow">YOUR DIGITAL ECOSYSTEM</p><h1>One place to <span>organize everything.</span></h1><p class="muted">Projects, learning, code, career, writing and creative work.</p></section>
-    <section class="section-head"><h2>Workspace</h2><p class="muted">Choose an area to continue</p></section>
-    <section id="workspace" class="grid" aria-live="polite"></section>
-    <footer>Personal Hub · Built for clarity, learning and progress.</footer>
+  <header class="topbar">
+    <a class="brand" href="#top">PERSONAL<span>HUB</span></a>
+    <nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#workspaces">Workspaces</a><a href="#learning">Learning</a></nav>
+    <span class="status">PRIVATE WORKSPACE</span>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">YOUR DIGITAL ECOSYSTEM / 01</p>
+      <h1>Make space for<br><span>meaningful progress.</span></h1>
+      <p class="muted">A connected home for your projects, VAPT learning, code, career and creative work.</p>
+      <a class="primary-link" href="#workspaces">Explore workspace <span aria-hidden="true">↘</span></a>
+    </section>
+
+    <section id="overview" class="overview section">
+      <div class="section-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Your command center</h2></div><p class="muted">A simple view of the ecosystem</p></div>
+      <div class="stats">
+        <article class="stat"><span class="stat-number">08</span><span class="stat-label">Connected repositories</span></article>
+        <article class="stat"><span class="stat-number">07</span><span class="stat-label">Workspace areas</span></article>
+        <article class="stat"><span class="stat-number">01</span><span class="stat-label">Central dashboard</span></article>
+      </div>
+    </section>
+
+    <section id="workspaces" class="section">
+      <div class="section-heading"><div><p class="eyebrow">YOUR AREAS</p><h2>Workspaces</h2></div><p class="muted">Each area has its own repository</p></div>
+      <div id="workspace" class="grid" aria-live="polite"></div>
+    </section>
+
+    <section id="learning" class="section learning">
+      <div class="section-heading"><div><p class="eyebrow">CAREER DEVELOPMENT</p><h2>VAPT learning path</h2></div><p class="muted">Study and practice in authorized labs</p></div>
+      <div class="learning-grid">
+        <article class="learning-card"><span class="step">01 / FOUNDATIONS</span><h3>Networking & Linux</h3><p>Build confidence with TCP/IP, DNS, HTTP, Linux and Windows fundamentals.</p><span class="tag">Learn the basics</span></article>
+        <article class="learning-card"><span class="step">02 / WEB SECURITY</span><h3>Web application concepts</h3><p>Understand requests, responses, authentication, sessions and common security weaknesses.</p><span class="tag">Practice safely</span></article>
+        <article class="learning-card"><span class="step">03 / REPORTING</span><h3>Assessment & communication</h3><p>Document scope, evidence, impact and remediation clearly using intentionally vulnerable labs.</p><span class="tag">Build portfolio evidence</span></article>
+      </div>
+      <p class="notice">Practice only on systems you own or have explicit permission to assess. Keep lab notes and remove secrets or personal data before committing.</p>
+    </section>
+
+    <section class="section quick-start">
+      <p class="eyebrow">A GOOD NEXT STEP</p>
+      <h2>Choose one small task. Finish it. Record what you learned.</h2>
+      <p class="muted">Use Personal-Projects to plan the work and Personal-CodeVault to preserve reusable learning examples.</p>
+      <a class="primary-link" href="https://github.com/jayanth890-sys/Personal-Projects" target="_blank" rel="noopener noreferrer">Open project workspace <span aria-hidden="true">↗</span></a>
+    </section>
+    <footer><span>PERSONAL HUB</span><span>Private by design · Built for steady progress</span></footer>
   </main>
   <script src="assets/js/app.js"></script>
 </body>
