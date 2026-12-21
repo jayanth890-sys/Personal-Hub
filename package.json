@@ -1,0 +1,8 @@
+{
+  "name": "personal-hub",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static personal workspace dashboard",
+  "scripts": {"test": "node scripts/validate-site.mjs", "validate": "node scripts/validate-site.mjs"},
+  "engines": {"node": ">=20"}
+}
