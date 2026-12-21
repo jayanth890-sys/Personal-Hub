@@ -33,7 +33,18 @@
 
     <section id="workspaces" class="section">
       <div class="section-heading"><div><p class="eyebrow">YOUR AREAS</p><h2>Workspaces</h2></div><p class="muted">Each area has its own repository</p></div>
-      <div id="workspace" class="grid" aria-live="polite"></div>
+      <label class="search-label" for="workspace-search">Find a workspace</label><input id="workspace-search" class="hub-input" type="search" placeholder="Search projects, code, writing, career..." autocomplete="off"><p id="workspace-empty" class="muted" hidden>No matching workspace. Try another search.</p><div id="workspace" class="grid" aria-live="polite"></div>
+    </section>
+
+    <section id="focus" class="section">
+      <div class="section-heading"><div><p class="eyebrow">PERSONAL PRODUCTIVITY</p><h2>Today's focus</h2></div><p class="muted">Saved only in this browser</p></div>
+      <form id="task-form" class="task-form">
+        <label class="search-label" for="task-input">Add a small task</label>
+        <div class="task-entry"><input id="task-input" class="hub-input" type="text" maxlength="120" placeholder="Example: Complete one Linux lab note" required><button class="primary-link task-add" type="submit">Add task <span aria-hidden="true">＋</span></button></div>
+      </form>
+      <p id="task-empty" class="muted">No tasks yet. Add one small action to get started.</p>
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      <p class="privacy-hint">Tasks stay in this browser's local storage. They are not synced to GitHub or another device. Avoid entering sensitive information.</p>
     </section>
 
     <section id="learning" class="section learning">
@@ -52,7 +63,7 @@
       <p class="muted">Use Personal-Projects to plan the work and Personal-CodeVault to preserve reusable learning examples.</p>
       <a class="primary-link" href="https://github.com/jayanth890-sys/Personal-Projects" target="_blank" rel="noopener noreferrer">Open project workspace <span aria-hidden="true">↗</span></a>
     </section>
-    <footer><span>PERSONAL HUB</span><span>Private by design · Built for steady progress</span></footer>
+    <footer><span>PERSONAL HUB</span><span>Local-first dashboard · Built for steady progress</span></footer>
   </main>
   <script src="assets/js/app.js"></script>
 </body>
