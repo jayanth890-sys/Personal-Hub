@@ -1,114 +1,149 @@
-const workspaces = [
-  {name:"Projects",index:"01 / BUILD",description:"Plan ideas, milestones and portfolio projects.",url:"projects/",keywords:"project portfolio planning milestones"},
-  {name:"Code Vault",index:"02 / CODE",description:"Keep reusable code, scripts and technical notes.",url:"codevault/",keywords:"code scripts linux python javascript commands"},
-  {name:"Novels",index:"03 / WRITE",description:"Develop story ideas, outlines and manuscripts.",url:"novels/",keywords:"novel story writing characters chapters"},
-  {name:"Applications",index:"04 / CAREER",description:"Organize career preparation and applications.",url:"applications/",keywords:"career job resume interview applications"},
-  {name:"AI Labs",index:"05 / EXPERIMENT",description:"Document responsible AI experiments and prototypes.",url:"ai-labs/",keywords:"ai artificial intelligence experiments research"},
-  {name:"Creations",index:"06 / CREATE",description:"Collect original designs, video plans and media work.",url:"creations/",keywords:"creative design video art media"},
-  {name:"Documents",index:"07 / ORGANIZE",description:"Maintain non-sensitive references and learning notes.",url:"documents/",keywords:"documents notes reports references files"}
-];
+(() => {
+  "use strict";
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-const root = document.querySelector("#workspace");
-const search = document.querySelector("#workspace-search");
-const emptyWorkspaces = document.querySelector("#workspace-empty");
+  // Header clock uses the visitor's local time.
+  const clock = $("#clock");
+  const updateClock = () => {
+    if (clock) clock.textContent = new Intl.DateTimeFormat(undefined, {
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    }).format(new Date());
+  };
+  updateClock();
+  window.setInterval(updateClock, 1000);
 
-function renderWorkspaces(query = "") {
-  if (!root) return;
-  const term = query.trim().toLowerCase();
-  const matches = workspaces.filter(item =>
-    [item.name, item.description, item.keywords].join(" ").toLowerCase().includes(term)
-  );
-  root.replaceChildren();
-  matches.forEach(({name,index,description,url}) => {
-    const link = document.createElement("a");
-    link.className = "tile";
-    link.href = url;
-    const marker = document.createElement("span");
-    marker.className = "tile-index";
-    marker.textContent = index;
-    const title = document.createElement("h3");
-    title.textContent = name;
-    const summary = document.createElement("p");
-    summary.textContent = description;
-    link.append(marker,title,summary);
-    root.append(link);
+  // Mobile sidebar.
+  const sidebar = $("#sidebar");
+  const menuToggle = $("#menu-toggle");
+  const scrim = $("#sidebar-scrim");
+  const closeMenu = () => {
+    sidebar?.classList.remove("open");
+    scrim?.classList.remove("visible");
+    menuToggle?.setAttribute("aria-expanded", "false");
+  };
+  menuToggle?.addEventListener("click", () => {
+    const opened = sidebar?.classList.toggle("open") ?? false;
+    scrim?.classList.toggle("visible", opened);
+    menuToggle.setAttribute("aria-expanded", String(opened));
   });
-  if (emptyWorkspaces) emptyWorkspaces.hidden = matches.length !== 0;
-}
-renderWorkspaces();
-search?.addEventListener("input", event => renderWorkspaces(event.target.value));
+  scrim?.addEventListener("click", closeMenu);
+  $$(".side-nav a").forEach(link => link.addEventListener("click", closeMenu));
 
-// Tasks are stored in this browser only; they are never sent to GitHub.
-const taskForm = document.querySelector("#task-form");
-const taskInput = document.querySelector("#task-input");
-const taskList = document.querySelector("#task-list");
-const taskEmpty = document.querySelector("#task-empty");
-const TASK_KEY = "personal-hub-tasks-v1";
-let tasks = [];
-
-try {
-  const saved = JSON.parse(localStorage.getItem(TASK_KEY) || "[]");
-  if (Array.isArray(saved)) tasks = saved.filter(item =>
-    item && typeof item.id === "string" &&
-    typeof item.text === "string" &&
-    typeof item.done === "boolean"
-  ).slice(0, 50);
-} catch {
-  tasks = [];
-}
-
-function saveTasks() {
-  try {
-    localStorage.setItem(TASK_KEY, JSON.stringify(tasks));
-  } catch {
-    // The current page remains usable if browser storage is blocked.
+  // Highlight the current in-page section while scrolling.
+  const navLinks = $$('.side-nav a[href^="#"]');
+  const sections = navLinks.map(link => $(link.getAttribute("href"))).filter(Boolean);
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => {
+          const active = link.getAttribute("href") === "#" + entry.target.id;
+          link.classList.toggle("active", active);
+          if (active) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+      });
+    }, {rootMargin: "-25% 0px -65% 0px"});
+    sections.forEach(section => observer.observe(section));
   }
-}
 
-function renderTasks() {
-  if (!taskList) return;
-  taskList.replaceChildren();
-  tasks.forEach(task => {
-    const item = document.createElement("li");
-    item.className = "task-item";
-    const label = document.createElement("label");
-    label.className = "task-label";
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.checked = task.done;
-    checkbox.addEventListener("change", () => {
-      task.done = checkbox.checked;
-      saveTasks();
-      renderTasks();
+  // Count up known dashboard values when their cards enter the viewport.
+  const counters = $$(".counter");
+  const animateCounter = element => {
+    const target = Number(element.dataset.count || 0);
+    const start = performance.now();
+    const duration = 850;
+    const tick = now => {
+      const progress = Math.min((now - start) / duration, 1);
+      element.textContent = String(Math.round(target * (1 - Math.pow(1 - progress, 3))));
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if ("IntersectionObserver" in window) {
+    const counterObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    }), {threshold: .35});
+    counters.forEach(counter => counterObserver.observe(counter));
+  } else counters.forEach(animateCounter);
+
+  // Lightweight canvas sparklines; no external chart library required.
+  const drawSparkline = canvas => {
+    const rect = canvas.getBoundingClientRect();
+    const ratio = window.devicePixelRatio || 1;
+    canvas.width = Math.max(1, Math.round(rect.width * ratio));
+    canvas.height = Math.max(1, Math.round(rect.height * ratio));
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.scale(ratio, ratio);
+    const values = (canvas.dataset.values || "").split(",").map(Number).filter(Number.isFinite);
+    if (values.length < 2) return;
+    const w = rect.width, h = rect.height, pad = 3;
+    const min = Math.min(...values), max = Math.max(...values), range = max - min || 1;
+    const points = values.map((value, index) => ({
+      x: pad + index * (w - pad * 2) / (values.length - 1),
+      y: h - pad - ((value - min) / range) * (h - pad * 2)
+    }));
+    ctx.beginPath();
+    points.forEach((point, index) => index ? ctx.lineTo(point.x, point.y) : ctx.moveTo(point.x, point.y));
+    ctx.strokeStyle = "#7f91ee";
+    ctx.lineWidth = 1.7;
+    ctx.stroke();
+    const last = points[points.length - 1];
+    ctx.beginPath(); ctx.arc(last.x, last.y, 2.3, 0, Math.PI * 2);
+    ctx.fillStyle = "#7fe4c3"; ctx.fill();
+  };
+
+  // Canvas donut: illustrative categories, not skill scores.
+  const donut = $("#skills-chart");
+  const drawDonut = () => {
+    if (!donut) return;
+    const size = Math.min(190, donut.parentElement.clientWidth);
+    const ratio = window.devicePixelRatio || 1;
+    donut.width = Math.round(size * ratio);
+    donut.height = Math.round(size * ratio);
+    donut.style.width = size + "px";
+    donut.style.height = size + "px";
+    const ctx = donut.getContext("2d");
+    if (!ctx) return;
+    ctx.scale(ratio, ratio);
+    const data = [{value: 34,color:"#6c5ce7"},{value: 33,color:"#5b9cf6"},{value: 33,color:"#2ed573"}];
+    let angle = -Math.PI / 2;
+    data.forEach(part => {
+      const next = angle + Math.PI * 2 * part.value / 100;
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size * .39, angle, next);
+      ctx.strokeStyle = part.color;
+      ctx.lineWidth = 17;
+      ctx.lineCap = "round";
+      ctx.stroke();
+      angle = next;
     });
-    const text = document.createElement("span");
-    text.className = task.done ? "task-done" : "";
-    text.textContent = task.text;
-    label.append(checkbox, text);
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "task-remove";
-    remove.textContent = "Remove";
-    remove.setAttribute("aria-label", "Remove task: " + task.text);
-    remove.addEventListener("click", () => {
-      tasks = tasks.filter(entry => entry.id !== task.id);
-      saveTasks();
-      renderTasks();
-    });
-    item.append(label, remove);
-    taskList.append(item);
+  };
+
+  const redrawCanvases = () => {
+    $$(".sparkline").forEach(drawSparkline);
+    drawDonut();
+  };
+  redrawCanvases();
+  let resizeFrame;
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(redrawCanvases);
   });
-  if (taskEmpty) taskEmpty.hidden = tasks.length !== 0;
-}
 
-taskForm?.addEventListener("submit", event => {
-  event.preventDefault();
-  const value = taskInput?.value.trim();
-  if (!value || tasks.length >= 50) return;
-  tasks.unshift({id: Date.now() + "-" + Math.random().toString(36).slice(2,8),text:value,done:false});
-  saveTasks();
-  renderTasks();
-  taskForm.reset();
-  taskInput?.focus();
-});
-renderTasks();
+  // Reveal sections as they enter the viewport.
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    }), {threshold: .08});
+    $$(".panel,.kpi-card").forEach(element => revealObserver.observe(element));
+  }
+})();
