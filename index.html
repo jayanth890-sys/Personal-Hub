@@ -3,72 +3,113 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Private personal command center for projects, learning and creative work">
-  <meta name="theme-color" content="#090d16">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self'; upgrade-insecure-requests">
+  <meta name="description" content="IamZer01 personal hub for projects, code, learning and creative work.">
+  <meta name="theme-color" content="#0a0e1a">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
-  <title>Personal Hub — Command Center</title>
+  <title>IamZer01 — Personal Hub</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#top">PERSONAL<span>HUB</span></a>
-    <nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#workspaces">Workspaces</a><a href="projects/">Projects</a><a href="learning/">Learning</a></nav>
-    <span class="status">PERSONAL WORKSPACE</span>
-  </header>
-  <main id="top">
-    <section class="hero">
-      <p class="eyebrow">YOUR DIGITAL ECOSYSTEM / 01</p>
-      <h1>Make space for<br><span>meaningful progress.</span></h1>
-      <p class="muted">A connected home for your projects, VAPT learning, code, career and creative work.</p>
-      <a class="primary-link" href="#workspaces">Explore workspace <span aria-hidden="true">↘</span></a>
-    </section>
-
-    <section id="overview" class="overview section">
-      <div class="section-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Your command center</h2></div><p class="muted">A simple view of the ecosystem</p></div>
-      <div class="stats">
-        <article class="stat"><span class="stat-number">08</span><span class="stat-label">Connected repositories</span></article>
-        <article class="stat"><span class="stat-number">07</span><span class="stat-label">Workspace areas</span></article>
-        <article class="stat"><span class="stat-number">01</span><span class="stat-label">Central dashboard</span></article>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="IamZer01 home"><span class="brand-mark">Z</span><span>Iam<span class="brand-accent">Zer01</span><small>PERSONAL COMMAND CENTER</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#home"><span class="nav-icon">⌂</span>Home</a>
+        <a class="nav-link" href="#projects"><span class="nav-icon">▦</span>Projects</a>
+        <a class="nav-link" href="#about"><span class="nav-icon">◉</span>About</a>
+        <a class="nav-link" href="#skills"><span class="nav-icon">⌁</span>Skills</a>
+        <a class="nav-link" href="#contact"><span class="nav-icon">✉</span>Contact</a>
+        <a class="nav-link" href="https://github.com/jayanth890-sys" target="_blank" rel="noopener noreferrer"><span class="nav-icon">⌘</span>GitHub ↗</a>
+      </nav>
+      <div class="nav-label workspace-label">MY ECOSYSTEM</div>
+      <nav class="side-nav compact-nav" aria-label="Personal workspaces">
+        <a class="nav-link" href="projects/">Projects space</a>
+        <a class="nav-link" href="codevault/">Code Vault</a>
+        <a class="nav-link" href="ai-labs/">AI Labs</a>
+        <a class="nav-link" href="learning/">VAPT Learning</a>
+      </nav>
+      <div class="profile-card">
+        <div class="avatar">Z</div><div class="profile-meta"><strong>IamZer01</strong><span><i class="online-dot"></i> Workspace online</span></div><span class="profile-more">•••</span>
       </div>
-    </section>
+    </aside>
 
-    <section id="workspaces" class="section">
-      <div class="section-heading"><div><p class="eyebrow">YOUR AREAS</p><h2>Workspaces</h2></div><p class="muted">Each area has its own repository</p></div>
-      <label class="search-label" for="workspace-search">Find a workspace</label><input id="workspace-search" class="hub-input" type="search" placeholder="Search projects, code, writing, career..." autocomplete="off"><p id="workspace-empty" class="muted" hidden>No matching workspace. Try another search.</p><div id="workspace" class="grid" aria-live="polite"></div>
-    </section>
+    <div class="main-column">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="page-heading"><span class="crumb">PERSONAL HUB / OVERVIEW</span><h1>Security Operations Dashboard</h1></div>
+        <div class="header-actions"><span class="live-pill"><i class="online-dot"></i> Online</span><span class="header-time" id="clock">--:--:--</span><a class="icon-button" href="https://github.com/jayanth890-sys" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">⌘</a></div>
+      </header>
 
-    <section id="focus" class="section">
-      <div class="section-heading"><div><p class="eyebrow">PERSONAL PRODUCTIVITY</p><h2>Today's focus</h2></div><p class="muted">Saved only in this browser</p></div>
-      <form id="task-form" class="task-form">
-        <label class="search-label" for="task-input">Add a small task</label>
-        <div class="task-entry"><input id="task-input" class="hub-input" type="text" maxlength="120" placeholder="Example: Complete one Linux lab note" required><button class="primary-link task-add" type="submit">Add task <span aria-hidden="true">＋</span></button></div>
-      </form>
-      <p id="task-empty" class="muted">No tasks yet. Add one small action to get started.</p>
-      <ul id="task-list" class="task-list" aria-live="polite"></ul>
-      <p class="privacy-hint">Tasks stay in this browser's local storage. They are not synced to GitHub or another device. Avoid entering sensitive information.</p>
-    </section>
+      <main id="home">
+        <section class="welcome-row">
+          <div><p class="eyebrow">MONDAY — PERSONAL WORKSPACE</p><h2>Welcome back, <span>IamZer01.</span></h2><p class="muted">Your projects, learning and ideas — connected in one place.</p></div>
+          <a class="outline-button" href="https://github.com/jayanth890-sys/Personal-Hub" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+        </section>
 
-    <section id="learning" class="section learning">
-      <div class="section-heading"><div><p class="eyebrow">CAREER DEVELOPMENT</p><h2>VAPT learning path</h2></div><p class="muted">Study and practice in authorized labs</p></div>
-      <div class="learning-grid">
-        <article class="learning-card"><span class="step">01 / FOUNDATIONS</span><h3>Networking & Linux</h3><p>Build confidence with TCP/IP, DNS, HTTP, Linux and Windows fundamentals.</p><span class="tag">Learn the basics</span></article>
-        <article class="learning-card"><span class="step">02 / WEB SECURITY</span><h3>Web application concepts</h3><p>Understand requests, responses, authentication, sessions and common security weaknesses.</p><span class="tag">Practice safely</span></article>
-        <article class="learning-card"><span class="step">03 / REPORTING</span><h3>Assessment & communication</h3><p>Document scope, evidence, impact and remediation clearly using intentionally vulnerable labs.</p><span class="tag">Build portfolio evidence</span></article>
-      </div>
-      <p class="notice">Practice only on systems you own or have explicit permission to assess. Keep lab notes and remove secrets or personal data before committing.</p>
-      <a class="primary-link" href="learning/">Open full VAPT learning path <span aria-hidden="true">↗</span></a>
-    </section>
+        <section class="kpi-grid" aria-label="Workspace statistics">
+          <article class="kpi-card"><div class="kpi-top"><span>WORKSPACE AREAS</span><span class="kpi-icon purple">▦</span></div><strong class="counter" data-count="7">0</strong><div class="kpi-foot"><span>Connected sections</span><canvas class="sparkline" data-values="2,3,3,4,5,5,6,7" aria-label="Workspace areas trend"></canvas></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>GITHUB REPOSITORIES</span><span class="kpi-icon blue">⌘</span></div><strong class="counter" data-count="8">0</strong><div class="kpi-foot"><span>Main + workspaces</span><canvas class="sparkline" data-values="1,2,3,3,4,5,7,8" aria-label="Repository count trend"></canvas></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>VAPT LEARNING PATH</span><span class="kpi-icon orange">⌁</span></div><strong class="kpi-text">ACTIVE</strong><div class="kpi-foot"><span>Practice in authorized labs</span><canvas class="sparkline" data-values="1,2,2,3,4,4,5,6" aria-label="Learning activity illustration"></canvas></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>TASK TRACKER</span><span class="kpi-icon green">✓</span></div><strong class="counter" data-count="0">0</strong><div class="kpi-foot"><span>Tasks saved in this browser</span><canvas class="sparkline" data-values="1,2,1,3,2,4,3,4" aria-label="Task tracker illustration"></canvas></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>PUBLIC PROFILE</span><span class="kpi-icon red">◎</span></div><strong class="kpi-text">LIVE</strong><div class="kpi-foot"><span>GitHub profile link</span><canvas class="sparkline" data-values="2,2,3,3,4,4,5,5" aria-label="Profile activity illustration"></canvas></div></article>
+        </section>
 
-    <section class="section quick-start">
-      <p class="eyebrow">A GOOD NEXT STEP</p>
-      <h2>Choose one small task. Finish it. Record what you learned.</h2>
-      <p class="muted">Use Personal-Projects to plan the work and Personal-CodeVault to preserve reusable learning examples.</p>
-      <a class="primary-link" href="https://github.com/jayanth890-sys/Personal-Projects" target="_blank" rel="noopener noreferrer">Open project workspace <span aria-hidden="true">↗</span></a>
-    </section>
-    <footer><span>PERSONAL HUB</span><span>Local-first dashboard · Built for steady progress</span></footer>
-  </main>
+        <div class="content-grid">
+          <section class="panel projects-panel" id="projects">
+            <div class="panel-heading"><div><span class="eyebrow">BUILD / CREATE / SHIP</span><h2>Featured workspaces</h2></div><a href="https://github.com/jayanth890-sys?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories ↗</a></div>
+            <div class="project-grid">
+              <article class="project-card"><div class="project-title"><span class="project-symbol violet">⌘</span><span class="state active-state">ACTIVE</span></div><h3>Personal-Hub</h3><p>Central dashboard connecting projects, learning and personal workspaces.</p><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a href="https://github.com/jayanth890-sys/Personal-Hub" target="_blank" rel="noopener noreferrer">Repository ↗</a></article>
+              <article class="project-card"><div class="project-title"><span class="project-symbol cyan">⌨</span><span class="state active-state">ACTIVE</span></div><h3>Personal-CodeVault</h3><p>A home for reusable code, scripts, command notes and technical references.</p><div class="chips"><span>Code</span><span>Notes</span><span>Git</span></div><a href="https://github.com/jayanth890-sys/Personal-CodeVault" target="_blank" rel="noopener noreferrer">Repository ↗</a></article>
+              <article class="project-card"><div class="project-title"><span class="project-symbol orange">⌁</span><span class="state progress-state">LEARNING</span></div><h3>Personal-AI-Labs</h3><p>Experiments, prototypes and responsible AI exploration.</p><div class="chips"><span>Python</span><span>AI</span><span>Research</span></div><a href="https://github.com/jayanth890-sys/Personal-AI-Labs" target="_blank" rel="noopener noreferrer">Repository ↗</a></article>
+              <article class="project-card"><div class="project-title"><span class="project-symbol green">◈</span><span class="state active-state">ACTIVE</span></div><h3>VAPT Learning</h3><p>Structured cybersecurity learning path, practical labs and study notes.</p><div class="chips"><span>Linux</span><span>Networking</span><span>Security</span></div><a href="learning/">Open learning page →</a></article>
+            </div>
+          </section>
+
+          <section class="panel skills-panel" id="skills">
+            <div class="panel-heading"><div><span class="eyebrow">TECHNICAL TOOLKIT</span><h2>Skills overview</h2></div><span class="subtle-tag">EDITABLE PROFILE</span></div>
+            <div class="chart-wrap"><canvas id="skills-chart" role="img" aria-label="Illustrative skills category chart"></canvas><div class="chart-center"><strong>3</strong><span>AREAS</span></div></div>
+            <div class="legend"><span><i class="legend-dot purple-dot"></i>Programming</span><span><i class="legend-dot blue-dot"></i>Security</span><span><i class="legend-dot green-dot"></i>Platforms</span></div>
+            <p class="chart-note">Categories are a visual profile placeholder, not measured proficiency scores.</p>
+          </section>
+        </div>
+
+        <div class="content-grid lower-grid">
+          <section class="panel activity-panel">
+            <div class="panel-heading"><div><span class="eyebrow">WORKSPACE LOG</span><h2>Recent activity</h2></div><span class="live-label"><i class="online-dot"></i> LOCAL</span></div>
+            <div class="activity-list">
+              <article class="activity-item"><span class="activity-marker purple-bg">⌂</span><div><strong>Personal Hub dashboard</strong><p>Central workspace is ready to use.</p><time>Workspace</time></div></article>
+              <article class="activity-item"><span class="activity-marker blue-bg">▦</span><div><strong>Project spaces connected</strong><p>Seven dedicated workspace areas are linked.</p><time>Workspaces</time></div></article>
+              <article class="activity-item"><span class="activity-marker green-bg">⌁</span><div><strong>VAPT learning path available</strong><p>Continue with networking, Linux and web security foundations.</p><time>Learning</time></div></article>
+            </div>
+          </section>
+          <section class="panel system-panel" id="about">
+            <div class="panel-heading"><div><span class="eyebrow">ENVIRONMENT</span><h2>System status</h2></div><span class="state active-state">OPERATIONAL</span></div>
+            <div class="status-row"><span>Static dashboard</span><strong><i class="online-dot"></i> Ready</strong></div>
+            <div class="status-row"><span>Workspace navigation</span><strong><i class="online-dot"></i> Connected</strong></div>
+            <div class="status-row"><span>Task storage</span><strong>Browser-local</strong></div>
+            <div class="status-row"><span>GitHub telemetry</span><strong class="muted">Not connected</strong></div>
+            <p class="chart-note">This page does not read device CPU, memory, disk or live GitHub activity. Status labels describe this dashboard only.</p>
+          </section>
+        </div>
+
+        <section class="panel posts-panel" id="contact">
+          <div class="panel-heading"><div><span class="eyebrow">KEEP EXPLORING</span><h2>More from the ecosystem</h2></div></div>
+          <div class="post-links">
+            <a href="codevault/"><span class="post-category">CODE</span><strong>Code Vault & technical notes</strong><span>Open workspace →</span></a>
+            <a href="documents/"><span class="post-category">DOCUMENTS</span><strong>Reference library & documentation</strong><span>Open workspace →</span></a>
+            <a href="creations/"><span class="post-category">CREATIVE</span><strong>Creative projects & media</strong><span>Open workspace →</span></a>
+            <a href="https://github.com/jayanth890-sys" target="_blank" rel="noopener noreferrer"><span class="post-category">CONTACT</span><strong>Connect through GitHub</strong><span>Visit profile ↗</span></a>
+          </div>
+        </section>
+
+        <footer class="footer"><span>IamZer01 <b>PERSONAL HUB</b></span><span>Dark workspace · Static site · No login or account required</span></footer>
+      </main>
+    </div>
+  </div>
+  <div class="sidebar-scrim" id="sidebar-scrim"></div>
   <script src="assets/js/app.js"></script>
 </body>
 </html>
