@@ -31,3 +31,12 @@ Open index.html locally in a browser. This is a frontend starter and does not pu
 
 ## Safety
 Do not store passwords, API keys, access tokens, private keys, financial identifiers, or confidential documents here. Use a password manager for secrets and keep sensitive records offline or in an appropriately protected service.
+
+
+## Interactive features
+- Search and filter workspace cards.
+- Add, complete and remove a personal task list stored in the current browser.
+- No login, backend, analytics or GitHub token is used by the static dashboard.
+
+## Privacy boundary
+GitHub Pages is a static hosting service. Do not put secrets or sensitive personal records in this repository or in browser JavaScript. Browser task data stays in localStorage on the current browser and does not sync between devices. Treat a publicly accessible Pages URL as public.
