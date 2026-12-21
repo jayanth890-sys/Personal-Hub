@@ -47,3 +47,21 @@ The dashboard currently contains static navigation and learning guidance. It doe
 
 ## Hosting and privacy boundary
 GitHub Pages serves a static site. It cannot safely read private repository content without a server-side component. Never put a GitHub personal access token or other secret in frontend JavaScript. A public Pages URL should be treated as public even if the source repository's visibility or the user's original preference differs. For genuinely private access, use an authenticated hosting/access layer or keep the dashboard local.
+
+
+## Production build and release controls
+- The site is built by `scripts/build-site.mjs` from an explicit allowlist into `dist/`.
+- GitHub Pages deploys only the generated `dist/` directory; source documentation, validation scripts and workflow files are not copied into the published artifact.
+- `npm test` checks required pages, metadata, local links and anchors, and rejects inline scripts/styles/event handlers plus selected credential patterns in the dashboard JavaScript.
+- Pull requests and pushes to `main` run CI validation and a production build. The Pages workflow repeats both checks before publishing.
+- Each HTML page applies a restrictive meta Content Security Policy, a no-referrer policy and no-index directives.
+
+## Hosting limitations that remain
+- GitHub Pages is static hosting; it does not provide user authentication, private data access, server-side sessions, database storage or per-user authorization.
+- The current Personal-Hub repository is public. Treat the deployed URL and source as public. No-index directives are not a security boundary.
+- Browser tasks are local to one browser profile. They do not sync to GitHub or other devices and can be lost when browser data is cleared.
+- Meta CSP cannot replace response headers. GitHub Pages does not provide arbitrary per-site HTTP response headers for HSTS, X-Content-Type-Options, X-Frame-Options or CSP frame-ancestors.
+- Do not place GitHub tokens, credentials or private repository content in client-side JavaScript.
+
+## Requirements for a genuinely private, multi-device product
+Use an authenticated hosting and backend architecture with server-side authorization on every data request, managed identity, a database with per-user access controls, server-side secret storage, audit-friendly backups and explicit export/delete flows. Keep GitHub as the source-control layer, not as a browser credential store.
