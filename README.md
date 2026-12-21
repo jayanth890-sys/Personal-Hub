@@ -40,3 +40,13 @@ Do not store passwords, API keys, access tokens, private keys, financial identif
 
 ## Privacy boundary
 GitHub Pages is a static hosting service. Do not put secrets or sensitive personal records in this repository or in browser JavaScript. Browser task data stays in localStorage on the current browser and does not sync between devices. Treat a publicly accessible Pages URL as public.
+
+
+## Quality gates and deployment
+- Run `npm test` to validate required pages, local links, anchors, metadata and selected browser-safety rules.
+- Run `npm run build` to create the allowlisted static site in `dist/`.
+- GitHub Actions runs validation and the build before deploying only `dist/` to GitHub Pages.
+- Pull requests and pushes to `main` run the validation workflow.
+
+## Hosting and privacy
+This is a static GitHub Pages site. The current repository is public, so its source is publicly readable and the deployed site must be treated as public. The no-index metadata is a crawler hint, not access control. Browser task data is local to one browser and is not cloud-synchronized. Never add secrets or confidential records.
